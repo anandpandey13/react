@@ -59,18 +59,18 @@ console.log("Execution is completed to use a function");
 // and then will use it from that object name.
 
 //LEVEL 3
-const React = {
-  createElement: function (tag, attributes, children) {
-    const element = document.createElement(tag);
-    element.textContent = children;
-    for (const key in attributes) {
-      if (key === "style") {
-        Object.assign(element.style, attributes.style);
-      } else element[key] = attributes[key];
-    }
-    return element;
-  },
-};
+// const React = {
+//   createElement: function (tag, attributes, children) {
+//     const element = document.createElement(tag);
+//     element.textContent = children;
+//     for (const key in attributes) {
+//       if (key === "style") {
+//         Object.assign(element.style, attributes.style);
+//       } else element[key] = attributes[key];
+//     }
+//     return element;
+//   },
+// };
 
 const element4 = React.createElement(
   "h2",
@@ -93,11 +93,11 @@ root.append(element4);
 // with a standardazed way.
 
 //LEVEL 4
-const ReactDOM = {
-  render: function (child, parent) {
-    parent.append(child);
-  },
-};
+// const ReactDOM = {
+//   render: function (child, parent) {
+//     parent.append(child);
+//   },
+// };
 
 const element5 = React.createElement(
   "h2",
@@ -115,3 +115,13 @@ const element5 = React.createElement(
 );
 
 ReactDOM.render(element5, root);
+//Next move is to comment down our custom React & custom ReactDOM objects.
+//we will use actual React by adding those script files in our index.html 
+//below are react CDNs 
+//<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+//<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+//note that REact has now taken charge to update the dom via its virtual dom
+//so anything we do mannually to read dom gets removed/overridden by react dom
+// e.g. ReactDOM.render(element5, root); this will work
+// but root.append(element2); will not work.
