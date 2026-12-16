@@ -67,3 +67,49 @@ myroot.render(b);
 
 /* Next, lets understand functions with parameter
 */
+function App2(name)
+{
+    return (
+        <h2>Hello Mr. {name}</h2>
+    );
+}
+
+const d = ReactDOM.createRoot(document.getElementById('contentSection'));
+//d.render(App2("Anand Pandey"));           // or we can split this in 2 statements as below.
+const e = App2("Boss");
+d.render(e);
+
+/*
+    JSX allows us to put any javascript expression (which gives a single value) inside the curly braces {}.
+e.g. {10+30} it will result 30.     {"Anand"} it will result Anand.     {[10,20,30]} it will result 102030.
+    {<h1>Hi, this element is with h1 tag</h1>}  It will print - Hi, this element is with h1 tag
+    {true} or {false} or {undefined} we can put these booleans will not throw error due to these values,
+    but these values will not be printed on ui as they are logical operators.
+    {{name:"Anand", age:"29"}}  this is an object inside curly braces and it will throw an error, it can't be displayed on ui this way.
+
+*/
+//Example
+function App3(name,age)
+{
+    return (
+        <h2>Hi Mr. {name} you are {age>18?"Adult":"Kid"}</h2>
+    );
+}
+
+const x = ReactDOM.createRoot(document.getElementById('ageWiseDiff'));
+const y = App3("Anand",29);
+x.render(y);
+//It displays - Hi Mr. Anand you are Adult
+
+
+//Example
+var isLoggedIn = true;
+const pElement = <h1>Hello User ! {isLoggedIn?<h2>You are logged in</h2>:<h2>Please Sign in.</h2>}</h1>;
+//const rElement = isLoggedIn?<h2>You r logged in</h2>:<h2>Please Sign in.</h2>
+const q = ReactDOM.createRoot(document.getElementById('loggedIn'));
+q.render(pElement);
+
+/*
+Lets now understand Arrays - Diff b/w Arrays & Object
+
+*/
